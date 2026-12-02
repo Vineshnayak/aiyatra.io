@@ -1,10 +1,10 @@
 {
-	"syncedAt": "2026-12-01T08:37:34.796Z",
+	"syncedAt": "2026-12-02T15:12:45.668Z",
 	"source": "https://www.meetup.com/aiyatra/events/",
 	"group": {
-		"members": 9288,
+		"members": 9356,
 		"rating": 4.64,
-		"ratingsCount": 227,
+		"ratingsCount": 228,
 		"pastEvents": 22
 	},
 	"events": [
@@ -14,12 +14,12 @@
 			"url": "https://www.meetup.com/aiyatra/events/317616095/",
 			"start": "2026-12-12T09:00:00+05:30",
 			"end": "2026-12-12T12:30:00+05:30",
-			"going": 79,
+			"going": 106,
 			"photo": "https://secure.meetupstatic.com/photos/event/7/3/9/f/highres_537329599.jpeg",
 			"online": false,
 			"status": "ACTIVE",
 			"formUrl": "https://forms.gle/pDVHegFgafoTc2KA8",
-			"summary": "About Event: How can machines learn from images without relying on labelled data? Imagine a photograph of a cyclist with part of the image hidden. We can often infer what belongs in the missing region using the surrounding visual context."
+			"summary": "About the Event How can machines learn from images without labelled data? Join us for a hands-on workshop exploring Joint Embedding Predictive Architecture (JEPA), a self-supervised learning approach that predicts representations of unseen parts of an input using visual context."
 		},
 		{
 			"id": "317425521",
@@ -27,7 +27,7 @@
 			"url": "https://www.meetup.com/aiyatra/events/317425521/",
 			"start": "2026-11-28T09:00:00+05:30",
 			"end": "2026-11-28T17:00:00+05:30",
-			"going": 312,
+			"going": 310,
 			"photo": "https://secure.meetupstatic.com/photos/event/1/b/a/f/highres_537187087.jpeg",
 			"online": false,
 			"status": "PAST",
