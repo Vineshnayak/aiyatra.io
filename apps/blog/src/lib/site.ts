@@ -1,3 +1,5 @@
+import { HACKATHON_URL } from '../../../web/src/data/site.js';
+
 // Shared with the React app: links, Meetup data and formatters come straight
 // from apps/web/src/data/site.js so the two never drift apart.
 export {
@@ -5,6 +7,7 @@ export {
 	INSTAGRAM_URL, WHATSAPP_URL, GROUP_STATS,
 	upcomingEvents, formatDay, formatTime,
 } from '../../../web/src/data/site.js';
+export { HACKATHON_URL };
 
 export const LOGO = '/aiyatra-logo-224.png';
 export const SITE_URL = 'https://aiyatra.io';
@@ -32,7 +35,7 @@ export const NAV_LINKS = [
 	{ href: '/labs', label: 'Research Labs' },
 	{ href: '/#community', label: 'Community' },
 	{ href: '/blog', label: 'Blog' },
-	{ href: 'https://hackathon.apps.leafcloud.app', label: 'Hackathon', live: true },
+	{ href: HACKATHON_URL, label: 'Hackathon', live: true },
 	{ href: '/contact', label: 'Contact Us' },
 ];
 

@@ -2,7 +2,7 @@
 // Astro port of Footer in apps/web/src/components/SiteChrome.jsx.
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
-import { MEETUP_URL, GITHUB_URL, LINKEDIN_URL, INSTAGRAM_URL, WHATSAPP_URL, CONTACT_EMAIL, GROUP_STATS } from '../lib/site';
+import { MEETUP_URL, HACKATHON_URL, GITHUB_URL, LINKEDIN_URL, INSTAGRAM_URL, WHATSAPP_URL, CONTACT_EMAIL, GROUP_STATS } from '../lib/site';
 
 const footerLink = 'text-white/70 transition-colors hover:text-white';
 const heading = 'text-[11px] font-semibold uppercase tracking-[0.25em] text-[hsl(199_89%_70%)]';
@@ -50,7 +50,7 @@ const socials = [
 				<li><a href="/blog/guide" class={footerLink}>Writing guide</a></li>
 				<li><a href="/#community" class={footerLink}>People & voices</a></li>
 				<li><a href="/#faq" class={footerLink}>Quick answers</a></li>
-				<li><a href="https://hackathon.apps.leafcloud.app" class={footerLink}>Hackathon</a></li>
+				<li><a href={HACKATHON_URL} target="_blank" rel="noreferrer" class={footerLink}>Hackathon</a></li>
 				<li><a href="/contact" class={footerLink}>Contact us</a></li>
 				<li><a href={MEETUP_URL} target="_blank" rel="noreferrer" class={`inline-flex items-center gap-1 ${footerLink}`}>Meetup group <Icon name="ArrowUpRight" class="h-3.5 w-3.5" /></a></li>
 			</ul>

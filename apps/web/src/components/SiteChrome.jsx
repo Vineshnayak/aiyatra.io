@@ -23,10 +23,12 @@ export const NAV_LINKS = [
 	{ to: '/contact', label: 'Contact Us' },
 ];
 
-// /blog is served by the Astro blog app and the hackathon lives on its own
-// host, so both use a plain <a> (same tab) instead of a client-side route.
+// /blog is served by the Astro blog app on the same domain, so it uses a
+// plain <a> (same tab). External hosts (like the hackathon) open in a new
+// tab so visitors keep the AIYatra menu bar open in their original tab.
 function NavLink({ to, ...props }) {
-	return to.startsWith('/blog') || /^https?:/.test(to) ? <a href={to} {...props} /> : <Link to={to} {...props} />;
+	if (/^https?:/.test(to)) return <a href={to} target="_blank" rel="noreferrer" {...props} />;
+	return to.startsWith('/blog') ? <a href={to} {...props} /> : <Link to={to} {...props} />;
 }
 
 // Small pulsing dot that marks the hackathon as happening now.
@@ -157,7 +159,7 @@ export function Header() {
 							<div className="wrap flex flex-col gap-1 py-4">
 								{NAV_LINKS.map((l, i) => (
 									<motion.div key={l.label} initial={{ x: -20, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: i * 0.05 }}>
-										<NavLink to={l.to} className="block rounded-xl px-4 py-3 text-base font-semibold text-ink hover:bg-tone-blue">
+										<NavLink to={l.to} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-base font-semibold text-ink hover:bg-tone-blue">
 											{l.live && <LiveDot />}{l.label}
 										</NavLink>
 									</motion.div>
@@ -224,7 +226,7 @@ export function Footer() {
 						<li><a href="/blog/guide" className={footerLink}>Writing guide</a></li>
 						<li><Link to="/#community" className={footerLink}>People & voices</Link></li>
 						<li><Link to="/#faq" className={footerLink}>Quick answers</Link></li>
-						<li><a href={HACKATHON_URL} className={footerLink}>Hackathon</a></li>
+						<li><a href={HACKATHON_URL} target="_blank" rel="noreferrer" className={footerLink}>Hackathon</a></li>
 						<li><Link to="/contact" className={footerLink}>Contact us</Link></li>
 						<li><a href={MEETUP_URL} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 ${footerLink}`}>Meetup group <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
 					</ul>
