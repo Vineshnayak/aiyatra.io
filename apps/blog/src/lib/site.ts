@@ -18,6 +18,7 @@ export const GUIDE_SOURCE_URL = `${REPO_URL}/blob/main/HOW-TO-WRITE-A-GUEST-POST
 // Each of these switches on a feature that needs an account only the site's
 // owner can set up. Left empty, the feature stays hidden. See apps/blog/README.md.
 export const ANALYTICS_TOKEN = ''; // Cloudflare Web Analytics site token
+export const GA_MEASUREMENT_ID = 'G-40SL30RTXZ'; // Google Analytics 4, same property as the React app (apps/web/index.html)
 export const NEWSLETTER_FORM_ACTION = ''; // the signup form URL from your email provider
 export const NEWSLETTER_EMAIL_FIELD = 'email';
 export const GISCUS = { repo: 'AI-Yatra/aiyatra.io', repoId: '', category: 'Blog comments', categoryId: '' };

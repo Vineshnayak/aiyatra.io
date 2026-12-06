@@ -5,7 +5,7 @@ import '../styles/post-blocks.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SearchDialog from '../components/SearchDialog.astro';
-import { SITE_URL, ANALYTICS_TOKEN } from '../lib/site';
+import { SITE_URL, ANALYTICS_TOKEN, GA_MEASUREMENT_ID } from '../lib/site';
 
 interface Props {
 	title: string;
@@ -26,6 +26,13 @@ const canonical = canonicalUrl || new URL(Astro.url.pathname.replace(/\.html$/, 
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		{GA_MEASUREMENT_ID && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}></script>}
+		{GA_MEASUREMENT_ID && <script is:inline define:vars={{ GA_MEASUREMENT_ID }}>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+			gtag('config', GA_MEASUREMENT_ID);
+		</script>}
 		<script is:inline>document.documentElement.classList.add('js');</script>
 		<title>{title}</title>
 		<meta name="description" content={description} />
