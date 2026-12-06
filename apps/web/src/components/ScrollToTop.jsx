@@ -6,15 +6,29 @@ const ScrollToTop = () => {
 
     useLayoutEffect(() => {
         if (hash) {
-            const target = document.getElementById(hash.slice(1));
+            const id = hash.slice(1);
+            const target = document.getElementById(id);
 
             if (target) {
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                return;
+                return undefined;
             }
+
+            // Lazy pages mount after this runs: wait (up to ~2s) for the target.
+            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            let frame;
+            const until = performance.now() + 2000;
+            const look = () => {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                else if (performance.now() < until) frame = requestAnimationFrame(look);
+            };
+            frame = requestAnimationFrame(look);
+            return () => cancelAnimationFrame(frame);
         }
 
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        return undefined;
     }, [pathname, hash]);
 
     return null;

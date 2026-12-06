@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 // Every infinitely looping CSS animation on the site.
-const LOOPING = '.marquee-track, .marquee-track-reverse, .float-soft, .spin-slow, .spin-slower, .ping-soft, .blob, .flow-line, .text-gradient';
+const LOOPING = '.marquee-track, .marquee-track-reverse, .float-soft, .spin-slow, .spin-slower, .ping-soft, .blob, .flow-line, .text-gradient, .agent-run';
 
 /**
  * Pauses looping CSS animations while they're off screen, so the browser only

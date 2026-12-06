@@ -32,8 +32,8 @@ function main() {
 	const today = new Date().toISOString().slice(0, 10);
 	const urls = [
 		{ loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1' },
-		{ loc: `${SITE_URL}/ambassadors`, changefreq: 'weekly', priority: '0.9' },
 		{ loc: `${SITE_URL}/labs`, changefreq: 'weekly', priority: '0.9' },
+		{ loc: `${SITE_URL}/agency`, changefreq: 'weekly', priority: '0.9' },
 		{ loc: `${SITE_URL}/blog`, changefreq: 'daily', priority: '0.9' },
 		{ loc: `${SITE_URL}/blog/write`, changefreq: 'monthly', priority: '0.6' },
 		{ loc: `${SITE_URL}/blog/guide`, changefreq: 'monthly', priority: '0.6' },
@@ -41,6 +41,7 @@ function main() {
 		{ loc: `${SITE_URL}/blog/map`, changefreq: 'weekly', priority: '0.5' },
 		{ loc: `${SITE_URL}/blog/paths`, changefreq: 'weekly', priority: '0.6' },
 		{ loc: `${SITE_URL}/blog/authors`, changefreq: 'weekly', priority: '0.5' },
+		{ loc: `${SITE_URL}/careers`, changefreq: 'weekly', priority: '0.7' },
 		{ loc: `${SITE_URL}/contact`, changefreq: 'monthly', priority: '0.6' },
 		...posts.map((p) => ({ loc: `${SITE_URL}/blog/${p.slug}`, changefreq: 'monthly', priority: '0.7' })),
 	];
@@ -62,9 +63,10 @@ function main() {
 
 	const llms = [
 		'## Pages',
-		'- [AIYatra — Open-Source AI Community](/): Three pillars: free hands-on meetups every Saturday, the Student Ambassador Program, and AIYatra Research Labs.',
-		'- [Student Ambassador Program — AIYatra](/ambassadors): Turn your campus into an AI research and builder chapter — a 9-month journey for B.Tech and M.Sc students.',
+		'- [AIYatra — Open-Source AI Community](/): Three pillars: free hands-on meetups every Saturday, AIYatra Research Labs, and the AIYatra AI-Native Agency.',
 		'- [AI Yatra Labs — AIYatra](/labs): Curated arXiv and AlphaXiv reading lists across small language models, agent harnesses, transformer layers, and new architectures.',
+		'- [AI-Native Agency — AIYatra](/agency): AIYatra builds AI support agents, document automation, knowledge assistants, sales automation, AI-powered apps and private AI for businesses, at a fixed price.',
+		'- [Careers — AIYatra](/careers): Full-time, work-from-office roles in Hyderabad for fresh graduates: AI research and a social media and community manager. Apply by email.',
 		'- [Blog — AIYatra](/blog): Session recaps, tutorials and guest posts from the AIYatra community.',
 		'- [Write for AIYatra — Blog](/blog/write): How to submit a guest post: write in the visual editor, get it reviewed, see it published.',
 		'- [How to write a guest post — AIYatra Blog](/blog/guide): The full writing guide: review process, every editor field, formatting, and a pre-submission checklist.',

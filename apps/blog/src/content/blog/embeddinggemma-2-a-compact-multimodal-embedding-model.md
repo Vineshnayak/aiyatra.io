@@ -9,8 +9,8 @@ category: Guest post
 author: Khaja Moinuddin Mohammed
 authorRole: "Khaja Moinuddin Mohammad is a seasoned AI researcher With two
   decades of experience in various fields belonging to information technology.
-  He is the founder of AIYatra and leads the AIYatra Student Ambassador Program
-  and AIYatra Research Labs."
+  He is the founder of AIYatra and leads AIYatra Research Labs and the AIYatra
+  AI-Native Agency."
 authorUrl: https://aiyatra.io
 authorAvatar: https://aiyatra.io/aiyatra-logo-224.png
 date: 2026-10-08

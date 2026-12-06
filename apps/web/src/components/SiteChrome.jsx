@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
 	ArrowUpRight, CalendarDays, MapPin, Users, Github, Instagram, Linkedin, Mail,
-	Ticket, Megaphone, Menu, X, GraduationCap, FlaskConical, Heart,
+	Ticket, Megaphone, Menu, X, FlaskConical, Heart, Briefcase,
 } from 'lucide-react';
 import {
 	MEETUP_URL, HACKATHON_URL, AI_YATRA_LOGO, GROUP_STATS, CONTACT_EMAIL, LINKEDIN_URL, GITHUB_URL,
@@ -15,11 +15,12 @@ import { ScrollProgress, CursorGlow } from '@/components/Fx';
 
 export const NAV_LINKS = [
 	{ to: '/#meetups', label: 'Meetups' },
-	{ to: '/ambassadors', label: 'Ambassadors' },
 	{ to: '/labs', label: 'Research Labs' },
+	{ to: '/agency', label: 'AI-Native Agency' },
 	{ to: '/#community', label: 'Community' },
 	{ to: '/blog', label: 'Blog' },
 	{ to: HACKATHON_URL, label: 'Hackathon', live: true },
+	{ to: '/careers', label: 'Careers' },
 	{ to: '/contact', label: 'Contact Us' },
 ];
 
@@ -50,7 +51,7 @@ function Logo({ dark = false }) {
 				<span className={`font-display text-[22px] font-bold ${dark ? 'text-white' : 'text-ink'}`}>
 					AI Yatra
 				</span>
-				<span className={`mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.22em] sm:block ${dark ? 'text-white/60' : 'text-tone-blue-deep/80'}`}>
+				<span className={`mt-1 hidden text-[10px] font-semibold uppercase tracking-[0.22em] sm:block ${dark ? '' : 'xl:hidden 2xl:block'} ${dark ? 'text-white/60' : 'text-tone-blue-deep/80'}`}>
 					Open-source AI community
 				</span>
 			</span>
@@ -120,7 +121,7 @@ export function Header() {
 					</Link>
 					<nav className="hidden items-center gap-1 rounded-full border border-tone-blue-deep/10 bg-white/70 p-1 text-sm font-medium text-ink/80 xl:flex">
 						{NAV_LINKS.map((l) => (
-							<NavLink key={l.label} to={l.to} className="whitespace-nowrap rounded-full px-4 py-2 transition-colors hover:bg-tone-blue hover:text-tone-blue-deep">
+							<NavLink key={l.label} to={l.to} className="whitespace-nowrap rounded-full px-3 py-2 transition-colors hover:bg-tone-blue hover:text-tone-blue-deep">
 								{l.live && <LiveDot />}{l.label}
 							</NavLink>
 						))}
@@ -188,8 +189,8 @@ export function Footer() {
 				<div>
 					<Link to="/#top" aria-label="AI Yatra home"><Logo dark /></Link>
 					<p className="mt-4 max-w-sm text-sm leading-relaxed text-white/65">
-						An open-source AI community from Hyderabad. Saturday meetups, a student ambassador
-						network and an open research lab — free, forever, open to everyone.
+						An open-source AI community from Hyderabad. Free Saturday meetups, an open research lab,
+						and an AI-native agency that turns what we learn into real client work.
 					</p>
 					<div className="mt-5 flex flex-wrap items-center gap-2.5">
 						{[
@@ -208,11 +209,11 @@ export function Footer() {
 				</div>
 
 				<div>
-					<FooterHeading>Three verticals</FooterHeading>
+					<FooterHeading>Three pillars</FooterHeading>
 					<ul className="mt-4 space-y-3 text-sm font-medium">
 						<li><Link to="/#meetups" className={`inline-flex items-center gap-2 ${footerLink}`}><CalendarDays className="h-4 w-4" /> Saturday Meetups</Link></li>
-						<li><Link to="/ambassadors" className={`inline-flex items-center gap-2 ${footerLink}`}><GraduationCap className="h-4 w-4" /> Student Ambassadors</Link></li>
 						<li><Link to="/labs" className={`inline-flex items-center gap-2 ${footerLink}`}><FlaskConical className="h-4 w-4" /> Research Labs</Link></li>
+						<li><Link to="/agency" className={`inline-flex items-center gap-2 ${footerLink}`}><Briefcase className="h-4 w-4" /> AI-Native Agency</Link></li>
 					</ul>
 				</div>
 
@@ -225,6 +226,7 @@ export function Footer() {
 						<li><Link to="/#community" className={footerLink}>People & voices</Link></li>
 						<li><Link to="/#faq" className={footerLink}>Quick answers</Link></li>
 						<li><a href={HACKATHON_URL} className={footerLink}>Hackathon</a></li>
+						<li><Link to="/careers" className={footerLink}>Careers</Link></li>
 						<li><Link to="/contact" className={footerLink}>Contact us</Link></li>
 						<li><a href={MEETUP_URL} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 ${footerLink}`}>Meetup group <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
 					</ul>

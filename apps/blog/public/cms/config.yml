@@ -84,7 +84,7 @@ collections:
       - { label: Publish date, name: date, widget: datetime, default: '{{now}}', format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false, picker_utc: true, hint: 'Pick a future date to schedule the post. Once approved, it goes live at midnight IST on that date.' }
       - { label: Your name, name: author, widget: string, hint: 'As you would like it to appear on the post.' }
       - { label: Co-authors, name: coAuthors, widget: ay-tags, hash: false, placeholder: 'Add a name and press Enter', required: false, default: [] }
-      - { label: About you, name: authorRole, widget: string, required: false, hint: 'e.g. “ML engineer at Acme · AIYatra Student Ambassador”' }
+      - { label: About you, name: authorRole, widget: string, required: false, hint: 'e.g. “ML engineer at Acme · AIYatra member”' }
       - { label: Your link, name: authorUrl, widget: string, required: false, hint: 'LinkedIn, GitHub or personal site (full https:// URL).', pattern: ['^https?://', 'Must start with http:// or https://'] }
       - { label: Your photo, name: authorAvatar, widget: image, required: false, choose_url: true }
       - { label: SEO title, name: seoTitle, widget: string, required: false, hint: 'Replaces the title in search results and link previews. Aim for under 60 characters.' }

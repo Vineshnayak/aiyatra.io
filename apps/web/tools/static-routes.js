@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // GitHub Pages only knows about real files, so a client-side route like
-// /ambassadors would come back as HTTP 404 (served from 404.html). That hurts
+// /labs would come back as HTTP 404 (served from 404.html). That hurts
 // search indexing and link previews. After the build, give every URL in the
 // sitemap its own copy of index.html. Written as /contact.html rather than
 // /contact/index.html: Pages serves /contact straight from contact.html with

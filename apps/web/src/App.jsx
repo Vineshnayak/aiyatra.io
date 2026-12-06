@@ -1,13 +1,14 @@
 import React, { Suspense, lazy } from 'react';
-import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
+import { Navigate, Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import ScrollToTop from './components/ScrollToTop';
 import PauseOffscreen from './components/PauseOffscreen';
 import HomePage from './pages/HomePage';
 import { HACKATHON_URL } from './data/site';
 
 // The home page ships in the main bundle; every other page loads on demand.
-const AmbassadorsPage = lazy(() => import('./pages/AmbassadorsPage'));
 const LabsPage = lazy(() => import('./pages/LabsPage'));
+const AgencyPage = lazy(() => import('./pages/AgencyPage'));
+const CareersPage = lazy(() => import('./pages/CareersPage'));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 function PageFallback() {
@@ -44,8 +45,11 @@ function App() {
             <Suspense fallback={<PageFallback />}>
             <Routes>
                 <Route path="/" element={<HomePage />} />
-                <Route path="/ambassadors" element={<AmbassadorsPage />} />
+                {/* The Student Ambassador Program is retired; old links land on the home page. */}
+                <Route path="/ambassadors" element={<Navigate to="/" replace />} />
                 <Route path="/labs" element={<LabsPage />} />
+                <Route path="/agency" element={<AgencyPage />} />
+                <Route path="/careers" element={<CareersPage />} />
                 <Route path="/admin" element={<ToBlogAdmin />} />
                 <Route path="/contact" element={<ContactPage />} />
                 <Route path="/hackathon" element={<ToHackathon />} />

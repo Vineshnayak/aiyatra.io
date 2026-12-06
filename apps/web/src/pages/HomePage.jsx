@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
 	ArrowRight, ArrowUpRight, CalendarDays, MapPin, Users, Star,
-	Quote, Ticket, Clock, Laptop, FlaskConical, GraduationCap, Download,
-	ChevronLeft, ChevronRight, Award, MessagesSquare, Cpu,
-	Wrench, Layers, Network, Globe, Github, Mail, Zap,
+	Quote, Ticket, Clock, Laptop, FlaskConical, Briefcase, Hammer, Rocket,
+	ChevronLeft, ChevronRight, Cpu, Wrench, Layers, Network, Globe, Github, Zap,
+	Search, ShieldCheck,
 } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import MeetupHero from '@/components/MeetupHero';
@@ -17,13 +17,12 @@ import { Header, Footer } from '@/components/SiteChrome';
 import { NeuralField, Aurora, Tilt, useSpotlight, useCountdown } from '@/components/Fx';
 import {
 	MEETUP_URL, PAST_EVENTS_URL, CALENDAR_FEED_URL, formatDay, formatTime, formatLongDay, eventPlace, googleCalendarUrl,
-	GROUP_STATS, COMMUNITY_FACES, HOST_PHOTO, MONIKA_PHOTO, AMBASSADOR_CREST, DECKS,
-	CONTACT_EMAIL, GITHUB_URL, AI_YATRA_LOGO, NEXT_EVENT, upcomingEvents, photoProps,
+	GROUP_STATS, COMMUNITY_FACES, HOST_PHOTO, MONIKA_PHOTO, DECKS, GITHUB_URL, AI_YATRA_LOGO, NEXT_EVENT, upcomingEvents, photoProps,
 } from '@/data/site';
 import { LABS_CATEGORIES, LABS_TOTAL_PAPERS } from '@/data/labs';
+import { AGENCY_MAIL, SOLUTIONS } from '@/data/agency';
+import { AgencyBoard } from '@/components/AgencyVisuals';
 import { useEvents } from '@/lib/useEvents';
-
-const APPLY_MAIL = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('AIYatra Chapter Proposal — Student Ambassador Program')}`;
 
 const VERTICALS = [
 	{
@@ -39,17 +38,6 @@ const VERTICALS = [
 	},
 	{
 		n: '02',
-		icon: GraduationCap,
-		title: 'Student Ambassador Program',
-		tag: 'Campus chapters',
-		blurb: 'Turn your campus into an AI research & builder chapter. Run labs, read papers, build tools, and lead.',
-		facts: ['B.Tech & M.Sc', '9-month journey', '8–10 hrs / month'],
-		to: '/ambassadors',
-		cta: 'Start your chapter',
-		from: 'up',
-	},
-	{
-		n: '03',
 		icon: FlaskConical,
 		title: 'AIYatra Research Labs',
 		tag: `${LABS_CATEGORIES.length} tracks · ${LABS_TOTAL_PAPERS} papers`,
@@ -57,6 +45,17 @@ const VERTICALS = [
 		facts: ['arXiv + AlphaXiv', 'Open source', 'Paper → code'],
 		to: '/labs',
 		cta: 'Enter the lab',
+		from: 'up',
+	},
+	{
+		n: '03',
+		icon: Briefcase,
+		title: 'AIYatra AI-Native Agency',
+		tag: 'Outcomes, not hours',
+		blurb: 'We build AI agents, automations and AI-powered apps for businesses. Fixed price, weekly demos, code you own.',
+		facts: ['2–8 week launches', 'Fixed quotes', 'AI agents + builders'],
+		to: '/agency',
+		cta: 'Explore the agency',
 		from: 'right',
 	},
 ];
@@ -88,7 +87,7 @@ const FAQ = [
 	{ icon: MapPin, q: 'Where?', a: 'Hyderabad. The exact venue is shared with everyone who RSVPs on Meetup.' },
 	{ icon: Ticket, q: 'Cost?', a: 'Free, always. RSVP on Meetup + the Google Form are both mandatory for entry.' },
 	{ icon: Laptop, q: 'What to bring?', a: 'A laptop with Python 3.10+, and curiosity. No prerequisites.' },
-	{ icon: GraduationCap, q: 'I’m a student. Can I lead?', a: 'Yes. Join the Student Ambassador Program and bring AIYatra to your campus.' },
+	{ icon: Briefcase, q: 'Can AIYatra build for my business?', a: 'Yes. The AI-Native Agency scopes one outcome, prices it up front, and ships it with agents and human reviewers.' },
 	{ icon: FlaskConical, q: 'Can I do research with you?', a: 'Yes. Pick a Labs track, read the shelf, and bring a reimplementation to Saturday.' },
 ];
 
@@ -255,9 +254,9 @@ function StartHere() {
 						</h2>
 						<p className="mt-5 max-w-2xl text-lg leading-relaxed text-ink/60">
 							Whether you&apos;re a student, a working engineer or simply curious, there&apos;s a seat for you.
-							Build alongside others at a <strong className="font-semibold text-ink">Saturday meetup</strong>, lead a <strong className="font-semibold text-ink">chapter</strong> on
-							your campus, or rebuild landmark papers in the open <strong className="font-semibold text-ink">research lab</strong>.
-							No paywalls, no prerequisites. Just a laptop and curiosity.
+							Build alongside others at a <strong className="font-semibold text-ink">Saturday meetup</strong>, rebuild landmark papers in the
+							open <strong className="font-semibold text-ink">research lab</strong>, then turn those skills into paid client work with the
+							<strong className="font-semibold text-ink"> AI-native agency</strong>. Learning stays free: just a laptop and curiosity.
 						</p>
 						<dl className="mt-9 grid max-w-2xl grid-cols-3 gap-4">
 							{[
@@ -500,99 +499,7 @@ function Meetups() {
 	);
 }
 
-/* ——— 02 · Ambassadors ——— */
-
-function Ambassadors() {
-	const perks = [
-		{ icon: Users, title: 'Lead as a squad', body: 'A 3–6 member core team with a faculty mentor. Chapter, technical, research, community and project leads.' },
-		{ icon: CalendarDays, title: 'A monthly rhythm', body: 'Concept circle, hands-on lab, guest session, then ship & publish. Every month.' },
-		{ icon: Award, title: 'Recognition ladder', body: 'Explorer → Builder → Research Contributor → Chapter Lead → AIYatra Fellow.' },
-		{ icon: MessagesSquare, title: 'Never alone', body: 'Starter kit, curriculum, research sprints, mentors, speaker pipeline and a stage.' },
-	];
-	const steps = [
-		['Form', 'Bring together 3–6 serious students.'],
-		['Align', 'Meet faculty and get campus approval.'],
-		['Apply', 'Submit your chapter proposal to AIYatra.'],
-		['Launch', 'Run your first session. Publish the outcome.'],
-	];
-	return (
-		<section id="ambassadors" className="relative scroll-mt-20 overflow-hidden bg-paper-soft py-24 sm:py-32">
-			<div aria-hidden="true" className="bg-grid mask-fade-y absolute inset-0 opacity-60" />
-			<div className="wrap relative grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-				<Reveal from="left" className="order-2 lg:order-1">
-					<div className="relative mx-auto aspect-square w-full max-w-[460px]">
-						<div aria-hidden="true" className="spin-slow absolute inset-0 rounded-full border-2 border-dashed border-tone-blue-deep/20" />
-						<div aria-hidden="true" className="spin-slower absolute inset-[9%] rounded-full border border-tone-blue-deep/15">
-							<span className="absolute -top-2 left-1/2 h-4 w-4 -translate-x-1/2 rounded-full bg-tone-blue-deep shadow-[0_0_20px_hsl(221_83%_53%)]" />
-							<span className="absolute -bottom-2 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-[hsl(199_89%_60%)]" />
-						</div>
-						<div className="absolute inset-[18%] overflow-hidden rounded-full bg-white p-3 shadow-paper">
-							<img src={AMBASSADOR_CREST} alt="AIYatra Student Ambassador Program crest" loading="lazy" decoding="async" width="400" height="400" className="h-full w-full rounded-full object-cover" />
-						</div>
-						{[
-							{ label: 'Learn', cls: 'left-0 top-[12%]', from: 'left' },
-							{ label: 'Build', cls: 'right-0 top-[22%]', from: 'right' },
-							{ label: 'Research', cls: 'bottom-[10%] left-[4%]', from: 'up' },
-							{ label: 'Lead', cls: 'bottom-[18%] right-[2%]', from: 'right' },
-						].map((b, i) => (
-							<Reveal key={b.label} from={b.from} delay={0.3 + i * 0.1} className={`absolute ${b.cls}`}>
-								<span className="float-soft inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-semibold text-ink shadow-paper-sm" style={{ animationDelay: `${i * -1.5}s` }}>
-									<span className="h-2 w-2 rounded-full bg-tone-blue-deep" /> {b.label}
-								</span>
-							</Reveal>
-						))}
-					</div>
-				</Reveal>
-
-				<div className="order-1 lg:order-2">
-					<Reveal from="right">
-						<SectionLabel n="02">Pillar two · Student Ambassador Program</SectionLabel>
-						<h2 className="mt-5 font-display text-5xl font-bold leading-[1.02] text-ink sm:text-6xl">
-							Turn your campus into an <span className="text-gradient">AI builder chapter.</span>
-						</h2>
-						<p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/60">
-							For B.Tech & M.Sc students ready to do more than attend AI events. Not a certificate, a mission:
-							a 9-month journey from learner to chapter leader, judged on output, not attendance.
-						</p>
-					</Reveal>
-					<div className="mt-9 grid gap-4 sm:grid-cols-2">
-						{perks.map((p, i) => (
-							<Reveal key={p.title} from={i % 2 ? 'right' : 'up'} delay={0.1 + i * 0.07}>
-								<div className="hover-lift flex h-full gap-4 rounded-2xl border border-tone-blue-deep/10 bg-white p-5">
-									<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone-blue text-tone-blue-deep"><p.icon className="h-5 w-5" /></span>
-									<span>
-										<span className="block font-semibold text-ink">{p.title}</span>
-										<span className="mt-1 block text-sm leading-relaxed text-ink/60">{p.body}</span>
-									</span>
-								</div>
-							</Reveal>
-						))}
-					</div>
-					<Reveal from="up" delay={0.2}>
-						<ol className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-							{steps.map(([t, b], i) => (
-								<li key={t} className="relative rounded-2xl bg-white/70 p-4 ring-1 ring-tone-blue-deep/10">
-									<span className="font-display text-sm font-bold text-tone-blue-deep">Step {i + 1}</span>
-									<span className="mt-1 block font-semibold text-ink">{t}</span>
-									<span className="mt-1 block text-sm leading-relaxed text-ink/60">{b}</span>
-								</li>
-							))}
-						</ol>
-					</Reveal>
-					<Reveal from="up" delay={0.3}>
-						<div className="mt-9 flex flex-wrap gap-3">
-							<PrimaryButton href={APPLY_MAIL}>Submit chapter proposal <Mail className="h-4 w-4" /></PrimaryButton>
-							<GhostButton to="/ambassadors">Program details <ArrowRight className="h-4 w-4" /></GhostButton>
-							<GhostButton href={DECKS.ambassador} download><Download className="h-4 w-4" /> Deck</GhostButton>
-						</div>
-					</Reveal>
-				</div>
-			</div>
-		</section>
-	);
-}
-
-/* ——— 03 · Labs ——— */
+/* ——— 02 · Labs ——— */
 
 function Labs() {
 	const spot = useSpotlight();
@@ -610,7 +517,7 @@ function Labs() {
 			<div className="wrap relative">
 				<div className="grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
 					<Reveal from="down">
-						<SectionLabel n="03">Pillar three · AIYatra Research Labs</SectionLabel>
+						<SectionLabel n="02">Pillar two · AIYatra Research Labs</SectionLabel>
 						<h2 className="mt-5 max-w-3xl font-display text-5xl font-bold leading-[1.02] sm:text-6xl">
 							Read the papers. <span className="text-gradient">Build the future.</span>
 						</h2>
@@ -666,6 +573,94 @@ function Labs() {
 							<span className="mt-2 block text-xs text-ink/45">arXiv:{p.arxivId}</span>
 						</a>
 					))}
+				</div>
+			</div>
+		</section>
+	);
+}
+
+/* ——— 03 · AI-Native Agency ——— */
+
+const AGENCY_STEPS = [
+	{ icon: Search, title: 'Free call', body: '30 minutes to see if AI can do the work.' },
+	{ icon: Hammer, title: 'Fixed quote', body: 'Written scope and one price in 3 working days.' },
+	{ icon: ShieldCheck, title: 'Build & test', body: 'Weekly demos, tested on your real examples.' },
+	{ icon: Rocket, title: 'Launch', body: 'In your tools, with code, docs and training.' },
+];
+
+function Agency() {
+	const spot = useSpotlight();
+	return (
+		<section id="agency" className="relative scroll-mt-20 overflow-hidden bg-paper-soft py-24 sm:py-32">
+			<div aria-hidden="true" className="bg-grid mask-fade-y absolute inset-0 opacity-60" />
+			<div aria-hidden="true" className="pointer-events-none absolute -right-40 top-10 h-[520px] w-[520px] glow [--glow:hsl(199_89%_60%/0.16)]" />
+			<div className="wrap relative grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+				<Reveal from="left" className="order-2 lg:order-1">
+					<AgencyBoard />
+				</Reveal>
+
+				<div className="order-1 lg:order-2">
+					<Reveal from="right">
+						<SectionLabel n="03">Pillar three · AIYatra AI-Native Agency</SectionLabel>
+						<h2 className="mt-5 font-display text-5xl font-bold leading-[1.02] text-ink sm:text-6xl">
+							Sell the work, <span className="text-gradient">not the tool.</span>
+						</h2>
+						<p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/60">
+							AIYatra builds AI agents, automations and AI-powered apps for startups and businesses: one fixed price,
+							a working demo every week, launch in 2–8 weeks, and code you own. Built by pods of AIYatra builders working with AI agents.
+						</p>
+					</Reveal>
+
+					<Reveal from="up" delay={0.1}>
+						<div className="mt-7 grid gap-3 sm:grid-cols-2">
+							<a href="https://www.ycombinator.com/rfs" target="_blank" rel="noreferrer" className="hover-lift rounded-2xl bg-ink p-5 text-white">
+								<p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[hsl(199_89%_70%)]">Y Combinator · RFS 2026</p>
+								<p className="mt-2 font-display text-xl font-bold leading-snug">“AI-Native Agencies”</p>
+								<p className="mt-1 text-sm text-white/60">Software margins for service businesses. <ArrowUpRight className="inline h-3.5 w-3.5" /></p>
+							</a>
+							<a href="https://sequoiacap.com/article/services-the-new-software" target="_blank" rel="noreferrer" className="hover-lift rounded-2xl border border-tone-blue-deep/10 bg-white p-5">
+								<p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-tone-blue-deep">Sequoia · Services: The New Software</p>
+								<p className="mt-2 font-display text-xl font-bold leading-snug text-ink">“A copilot sells the tool. An autopilot sells the work.”</p>
+								<p className="mt-1 text-sm text-ink/55">$6 on services for every $1 on software. <ArrowUpRight className="inline h-3.5 w-3.5" /></p>
+							</a>
+						</div>
+					</Reveal>
+
+					<div className="mt-4 grid gap-3 sm:grid-cols-2">
+						{SOLUTIONS.slice(0, 4).map((o, i) => (
+							<Reveal key={o.title} from={i % 2 ? 'right' : 'up'} delay={0.1 + i * 0.07} className="flex">
+								<Link to="/agency#solutions" onMouseMove={spot} className="spotlight hover-lift group flex flex-1 gap-4 rounded-2xl border border-tone-blue-deep/10 bg-white p-5">
+									<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-tone-blue text-tone-blue-deep transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-110"><o.icon className="h-5 w-5" /></span>
+									<span>
+										<span className="block font-semibold text-ink">{o.title}</span>
+										<span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.16em] text-tone-blue-deep">Typical launch · {o.weeks}</span>
+									</span>
+								</Link>
+							</Reveal>
+						))}
+					</div>
+
+					<Reveal from="up" delay={0.2}>
+						<ol className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+							{AGENCY_STEPS.map((st, i) => (
+								<li key={st.title} className="relative rounded-2xl bg-white/70 p-4 ring-1 ring-tone-blue-deep/10">
+									<span className="flex items-center justify-between">
+										<span className="font-display text-sm font-bold text-tone-blue-deep">Step {i + 1}</span>
+										<st.icon className="h-4 w-4 text-tone-blue-deep/60" />
+									</span>
+									<span className="mt-1 block font-semibold text-ink">{st.title}</span>
+									<span className="mt-1 block text-sm leading-relaxed text-ink/60">{st.body}</span>
+								</li>
+							))}
+						</ol>
+					</Reveal>
+
+					<Reveal from="up" delay={0.3}>
+						<div className="mt-8 flex flex-wrap gap-3">
+							<PrimaryButton to="/agency">See all solutions <ArrowRight className="h-4 w-4" /></PrimaryButton>
+							<GhostButton href={AGENCY_MAIL.hire}><Briefcase className="h-4 w-4" /> Book a free call</GhostButton>
+						</div>
+					</Reveal>
 				</div>
 			</div>
 		</section>
@@ -785,8 +780,8 @@ function FinalCta() {
 						</p>
 						<div className="relative mt-10 flex flex-wrap items-center justify-center gap-3">
 							<a href={MEETUP_URL} target="_blank" rel="noreferrer" className="active-press inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-[15px] font-semibold text-tone-blue-deep transition-transform hover:-translate-y-0.5">Join on Meetup <ArrowRight className="h-4 w-4" /></a>
-							<GhostButton light to="/ambassadors"><GraduationCap className="h-4 w-4" /> Ambassadors</GhostButton>
 							<GhostButton light to="/labs"><FlaskConical className="h-4 w-4" /> Labs</GhostButton>
+							<GhostButton light to="/agency"><Briefcase className="h-4 w-4" /> AI-Native Agency</GhostButton>
 							<GhostButton light href={DECKS.journey} download><Globe className="h-4 w-4" /> Our story</GhostButton>
 						</div>
 					</div>
@@ -824,10 +819,10 @@ export default function HomePage() {
 	return (
 		<div className="min-h-screen bg-white text-ink antialiased">
 			<Helmet>
-				<title>AIYatra — Open-Source AI Community | Meetups, Student Ambassadors & Research Labs</title>
+				<title>AIYatra — Open-Source AI Community | Meetups, Research Labs & AI-Native Agency</title>
 				<meta
 					name="description"
-					content="AIYatra is an open-source AI community from Hyderabad with three pillars: free hands-on meetups every Saturday, a Student Ambassador Program for every campus, and AIYatra Research Labs. Join 5,052 members. Free, forever."
+					content="AIYatra is an open-source AI community from Hyderabad with three pillars: free hands-on meetups every Saturday, AIYatra Research Labs, and the AIYatra AI-Native Agency, where builders and AI agents deliver real client outcomes. Join 5,052 members. Free, forever."
 				/>
 				{upcoming.length > 0 && <script type="application/ld+json">{eventJsonLd(upcoming)}</script>}
 			</Helmet>
@@ -837,8 +832,8 @@ export default function HomePage() {
 				<StartHere />
 				<TopicStream />
 				<Meetups />
-				<Ambassadors />
 				<Labs />
+				<Agency />
 				<Community />
 				<QuickAnswers />
 				<FinalCta />

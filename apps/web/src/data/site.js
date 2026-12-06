@@ -110,13 +110,11 @@ export function eventPlace(e) {
 // Real faces from the live group — organizer + recent attendees (meetupstatic avatars)
 export const HOST_PHOTO = `${BASE_URL}jagadeeswara-reddy-200.jpg`;
 export const MONIKA_PHOTO = `${BASE_URL}monika-kusumanchi-200.jpg`;
-export const AMBASSADOR_CREST = `${BASE_URL}ambassador-crest-680.jpg`;
 
 // Downloadable pitch decks (built by presentations/build_decks_v2.py,
 // copied to public/decks/ so they ship with the site).
 export const DECKS = {
 	journey: `${BASE_URL}decks/AIYatra-Journey-From-Start-Till-Now.pptx`,
-	ambassador: `${BASE_URL}decks/AIYatra-Student-Ambassador-Program-2026.pptx`,
 };
 
 export const COMMUNITY_FACES = [

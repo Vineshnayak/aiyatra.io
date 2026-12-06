@@ -66,7 +66,7 @@ jobs:
 
       - name: Prepare GitHub Pages files
         run: |
-          # Deep links like /ambassadors are client-side routes: serve the app
+          # Deep links like /labs are client-side routes: serve the app
           # for any path GitHub Pages doesn't know.
           cp dist/apps/web/index.html dist/apps/web/404.html
           touch dist/apps/web/.nojekyll

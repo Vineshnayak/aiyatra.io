@@ -28,11 +28,12 @@ export const STATS_URL = 'https://aiyatra-cms-auth.aiyatra.workers.dev/stats';
 // Same order as the React header (apps/web/src/components/SiteChrome.jsx).
 export const NAV_LINKS = [
 	{ href: '/#meetups', label: 'Meetups' },
-	{ href: '/ambassadors', label: 'Ambassadors' },
 	{ href: '/labs', label: 'Research Labs' },
+	{ href: '/agency', label: 'AI-Native Agency' },
 	{ href: '/#community', label: 'Community' },
 	{ href: '/blog', label: 'Blog' },
 	{ href: 'https://hackathon.apps.leafcloud.app', label: 'Hackathon', live: true },
+	{ href: '/careers', label: 'Careers' },
 	{ href: '/contact', label: 'Contact Us' },
 ];
 

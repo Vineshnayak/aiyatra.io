@@ -71,7 +71,7 @@ Here is what goes in each field:
 | **Category** | Yes | **Guest post** (already selected). Pick **Tutorial** or **Research notes** if your post is clearly one of those | **Session recap**, which is reserved for the AIYatra team |
 | **Your name** | Yes | Your name as you want it shown on the post | Usernames or handles |
 | **Co-authors** | No | Names of anyone who wrote this with you. Press Enter after each | |
-| **About you** | No | One line, e.g. "ML engineer at Acme · AIYatra Student Ambassador" | A full biography. Keep it to one or two lines |
+| **About you** | No | One line, e.g. "ML engineer at Acme · AIYatra member" | A full biography. Keep it to one or two lines |
 | **Your link** | No | One full URL to your LinkedIn, GitHub or website, starting with `https://` | A link without `https://` (the editor will refuse it) |
 | **Your photo** | No | A square photo of you, at least 200 × 200 px. Upload it or click **Insert from URL** | Logos, group photos, or very large files |
 | **Publish date** | Yes | Already set to today. Pick a future date to schedule the post: once approved, it goes live at midnight IST on that date | Dates in the past |

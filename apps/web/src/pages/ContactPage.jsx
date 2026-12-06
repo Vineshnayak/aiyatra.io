@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
 	ArrowRight, ArrowUpRight, CheckCircle2, Github, Instagram, Linkedin, Loader2, Mail, MapPin,
-	MessageSquare, Send, Users, CalendarDays, GraduationCap, FlaskConical, AlertCircle,
+	MessageSquare, Send, Users, CalendarDays, Briefcase, FlaskConical, AlertCircle,
 } from 'lucide-react';
 import Reveal from '@/components/Reveal';
 import { Header, Footer } from '@/components/SiteChrome';
@@ -21,7 +21,7 @@ const MAX_QUERY = 2000;
 
 const TOPICS = [
 	{ icon: CalendarDays, label: 'Meetups' },
-	{ icon: GraduationCap, label: 'Ambassadors' },
+	{ icon: Briefcase, label: 'AI-Native Agency' },
 	{ icon: FlaskConical, label: 'Research Labs' },
 	{ icon: Users, label: 'Speaking / partnering' },
 	{ icon: MessageSquare, label: 'Something else' },
@@ -267,7 +267,7 @@ export default function ContactPage() {
 				<title>Contact Us — AIYatra</title>
 				<meta
 					name="description"
-					content="Contact AIYatra: questions about Saturday meetups, the Student Ambassador Program, AIYatra Research Labs, speaking or partnering. Write to global.aiyatra@gmail.com or send us a message."
+					content="Contact AIYatra: questions about Saturday meetups, AIYatra Research Labs, the AIYatra AI-Native Agency, speaking or partnering. Write to global.aiyatra@gmail.com or send us a message."
 				/>
 			</Helmet>
 			<Header />
@@ -322,7 +322,7 @@ export default function ContactPage() {
 					<div className="wrap grid gap-5 md:grid-cols-3">
 						{[
 							{ icon: CalendarDays, title: 'Coming to a meetup?', body: 'RSVP on Meetup and fill the event’s Google Form. Both are needed for venue entry.', href: '/#meetups', cta: 'Next session' },
-							{ icon: GraduationCap, title: 'Starting a chapter?', body: 'Read the program, form a 3–6 person core team, then send your chapter proposal.', href: '/ambassadors', cta: 'Ambassador program' },
+							{ icon: Briefcase, title: 'Need AI built?', body: 'The AI-Native Agency builds AI agents, automations and AI-powered apps for a fixed price.', href: '/agency', cta: 'AI-Native Agency' },
 							{ icon: FlaskConical, title: 'Suggesting a paper?', body: 'Labs tracks take arXiv papers that map to SLMs, agents, transformer layers or new architectures.', href: '/labs', cta: 'Research Labs' },
 						].map((q, i) => (
 							<Reveal key={q.title} from={['left', 'up', 'right'][i]} delay={i * 0.08} className="flex">
