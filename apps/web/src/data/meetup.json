@@ -1,10 +1,10 @@
 {
-	"syncedAt": "2026-12-06T06:15:05.703Z",
+	"syncedAt": "2026-12-06T12:02:21.662Z",
 	"source": "https://www.meetup.com/aiyatra/events/",
 	"group": {
-		"members": 9569,
-		"rating": 4.64,
-		"ratingsCount": 230,
+		"members": 9601,
+		"rating": 4.65,
+		"ratingsCount": 231,
 		"pastEvents": 22
 	},
 	"events": [
@@ -14,7 +14,7 @@
 			"url": "https://www.meetup.com/aiyatra/events/317616095/",
 			"start": "2026-12-12T09:00:00+05:30",
 			"end": "2026-12-12T12:30:00+05:30",
-			"going": 141,
+			"going": 144,
 			"photo": "https://secure.meetupstatic.com/photos/event/7/3/9/f/highres_537329599.jpeg",
 			"online": false,
 			"status": "ACTIVE",
