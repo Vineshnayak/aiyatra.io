@@ -220,15 +220,12 @@ export function Footer() {
 				<div>
 					<FooterHeading>Explore</FooterHeading>
 					<ul className="mt-4 space-y-3 text-sm font-medium">
-						<li><a href="/blog" className={footerLink}>Blog & recaps</a></li>
-						<li><a href="/blog/write" className={footerLink}>Write for AIYatra</a></li>
-						<li><a href="/blog/guide" className={footerLink}>Writing guide</a></li>
-						<li><Link to="/#community" className={footerLink}>People & voices</Link></li>
+						<li><a href="/blog" className={footerLink}>Blog</a></li>
+						<li><Link to="/#community" className={footerLink}>AIYatra team</Link></li>
 						<li><Link to="/#faq" className={footerLink}>Quick answers</Link></li>
 						<li><a href={HACKATHON_URL} className={footerLink}>Hackathon</a></li>
 						<li><Link to="/careers" className={footerLink}>Careers</Link></li>
 						<li><Link to="/contact" className={footerLink}>Contact us</Link></li>
-						<li><a href={MEETUP_URL} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-1 ${footerLink}`}>Meetup group <ArrowUpRight className="h-3.5 w-3.5" /></a></li>
 					</ul>
 				</div>
 
