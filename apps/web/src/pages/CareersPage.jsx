@@ -123,7 +123,7 @@ function Roles() {
 		<section id="roles" className="relative scroll-mt-24 py-24 sm:py-28">
 			<div className="wrap-narrow">
 				<Reveal from="up">
-					<SectionLabel n="01">Open roles</SectionLabel>
+					<SectionLabel n="02">Open roles</SectionLabel>
 					<h2 className="mt-5 font-display text-4xl font-bold leading-[1.04] text-ink sm:text-5xl">
 						{ROLES.length} open roles, <span className="text-gradient">two teams.</span>
 					</h2>
@@ -166,7 +166,7 @@ function HowToApply() {
 			<div aria-hidden="true" className="pointer-events-none absolute -right-40 top-1/4 h-[500px] w-[500px] glow [--glow:hsl(221_83%_53%/0.45)]" />
 			<div className="wrap relative">
 				<Reveal from="up">
-					<SectionLabel n="02" light>How to apply</SectionLabel>
+					<SectionLabel n="01" light>How to apply</SectionLabel>
 					<h2 className="mt-5 max-w-3xl font-display text-4xl font-bold leading-[1.04] sm:text-5xl">Three steps. <span className="bg-gradient-to-r from-white via-[hsl(199_89%_70%)] to-white bg-clip-text text-transparent">No forms, no portals.</span></h2>
 				</Reveal>
 				<ol className="relative mt-14 grid gap-5 md:grid-cols-3">
@@ -260,8 +260,8 @@ export default function CareersPage() {
 						</Reveal>
 					</div>
 				</section>
-				<Roles />
 				<HowToApply />
+				<Roles />
 			</main>
 			<Footer />
 		</div>
